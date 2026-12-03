@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Practice Bot: Build the Method</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar" aria-hidden="true"><div class="fill" id="progressFill"></div></div>
+
+<section class="cover" id="cover">
+  <div class="cover-inner">
+    <span class="badge-pill"><span class="dot"></span>Guided Practice · 15 minutes</span>
+    <div class="meta">Section 4.1 Build the Method · AAI-E-MC4-S01-PRAC01</div>
+    <h1>Practice Bot: Build the Method</h1>
+    <p class="lead">Chat with your Method Coach and turn one weekly task into a complete seven-part method, one question at a time.</p>
+    <div class="facts">
+      <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About 15 minutes</span>
+      <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Interactive chat</span>
+      <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 0 1 14 0"/><path d="M8.5 12a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="16" r="1"/><path d="M3 3l18 18"/></svg>Works without internet</span>
+    </div>
+    <button type="button" class="btn start" id="startBtn">Start the practice chat
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+    </button>
+    <p class="cover-hint">9 slides · your answers save on this device as you go</p>
+  </div>
+</section>
+
+<main class="wrap deck" id="deck" hidden>
+
+<!-- 0: intro -->
+<section class="page" id="p0">
+  <h2 class="sec-h"><span class="sec-ic ic-chat" aria-hidden="true"></span>Meet your Method Coach</h2>
+  <div class="chat">
+    <div class="msg bot" style="--sc:var(--pink)">
+      <span class="avatar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+      <div class="bubble">Hi, I'm your Method Coach. I'll ask you one question for each of the seven parts of a method — the same seven parts from the reading. Type short answers. I won't write your method for you, I'll only ask the next question.</div>
+    </div>
+    <div class="msg bot" style="--sc:var(--pink)">
+      <span class="avatar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+      <div class="bubble">Think of one real task you do every week before we start. Ready? Tap <strong>Next</strong> to begin with your task card.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 1: Task card -->
+<section class="page" id="p1" data-step="1" style="--sc:var(--royal)">
+  <h2 class="sec-h"><span class="sec-ic ic-book" aria-hidden="true"></span>1. Task card <span class="step-tag">Step 1 of 7</span></h2>
+  <div class="chat" id="chat1">
+    <div class="msg bot"><span class="avatar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+      <div class="bubble">Let's start with your task card. What task do you do every week that you want this method to cover?</div>
+    </div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="in1" placeholder="Example: Weekly tool-room count summary" maxlength="140">
+    <button type="button" class="send" data-step="1">Send
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <p class="chat-hint">Type a short answer, then tap Send to hear from your coach. Tap Next when you're ready to move on.</p>
+</section>
+
+<!-- 2: Manual baseline -->
+<section class="page" id="p2" data-step="2" style="--sc:var(--teal)">
+  <h2 class="sec-h"><span class="sec-ic ic-compass" aria-hidden="true"></span>2. Manual baseline <span class="step-tag">Step 2 of 7</span></h2>
+  <div class="chat" id="chat2">
+    <div class="msg bot"><span class="avatar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+      <div class="bubble">Before any AI, how do you do this task today, and about how long does it take you by hand?</div>
+    </div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="in2" placeholder="Example: Count tools, type a table, check the register — about 40 minutes" maxlength="160">
+    <button type="button" class="send" data-step="2">Send
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <p class="chat-hint">This becomes your baseline — the thing every AI output gets checked against.</p>
+</section>
+
+<!-- 3: Instruction set -->
+<section class="page" id="p3" data-step="3" style="--sc:var(--violet)">
+  <h2 class="sec-h"><span class="sec-ic ic-layers" aria-hidden="true"></span>3. Instruction set <span class="step-tag">Step 3 of 7</span></h2>
+  <div class="chat" id="chat3">
+    <div class="msg bot"><span class="avatar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+      <div class="bubble">Write one clear instruction you would give an AI for this task — just one sentence.</div>
+    </div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="in3" placeholder="Example: Make a table with item, count and status from the count sheet" maxlength="160">
+    <button type="button" class="send" data-step="3">Send
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <p class="chat-hint">A method uses the same instructions every week — save this sentence exactly as you wrote it.</p>
+</section>
+
+<!-- 4: Reference pack -->
+<section class="page" id="p4" data-step="4" style="--sc:var(--pink)">
+  <h2 class="sec-h"><span class="sec-ic ic-folder" aria-hidden="true"></span>4. Reference pack <span class="step-tag">Step 4 of 7</span></h2>
+  <div class="chat" id="chat4">
+    <div class="msg bot"><span class="avatar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+      <div class="bubble">Name one approved item that should go in your reference pack — something the AI is allowed to use.</div>
+    </div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="in4" placeholder="Example: The official tool list, approved by my instructor" maxlength="160">
+    <button type="button" class="send" data-step="4">Send
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <p class="chat-hint">A weak reference pack means a weak output, however good the instructions are.</p>
+</section>
+
+<!-- 5: Checkpoint -->
+<section class="page" id="p5" data-step="5" style="--sc:var(--gold)">
+  <h2 class="sec-h"><span class="sec-ic ic-flag" aria-hidden="true"></span>5. Checkpoint <span class="step-tag">Step 5 of 7</span></h2>
+  <div class="chat" id="chat5">
+    <div class="msg bot"><span class="avatar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+      <div class="bubble">Where would a mistake in this task cost the most? That is exactly where your checkpoint goes.</div>
+    </div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="in5" placeholder="Example: Before the summary goes to the instructor" maxlength="160">
+    <button type="button" class="send" data-step="5">Send
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <p class="chat-hint">Put a person's check right there — not only at the very end, and not at every single step either.</p>
+</section>
+
+<!-- 6: Output record -->
+<section class="page" id="p6" data-step="6" style="--sc:var(--green)">
+  <h2 class="sec-h"><span class="sec-ic ic-check" aria-hidden="true"></span>6. Output record <span class="step-tag">Step 6 of 7</span></h2>
+  <div class="chat" id="chat6">
+    <div class="msg bot"><span class="avatar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+      <div class="bubble">How will you save proof of each output — what gets kept, and for how long?</div>
+    </div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="in6" placeholder="Example: Each Friday's summary, saved with who checked it" maxlength="160">
+    <button type="button" class="send" data-step="6">Send
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <p class="chat-hint">An output record is what lets someone else trust your method without redoing your work.</p>
+</section>
+
+<!-- 7: Version history -->
+<section class="page" id="p7" data-step="7" style="--sc:var(--blue)">
+  <h2 class="sec-h"><span class="sec-ic ic-refresh" aria-hidden="true"></span>7. Version history <span class="step-tag">Step 7 of 7</span></h2>
+  <div class="chat" id="chat7">
+    <div class="msg bot"><span class="avatar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+      <div class="bubble">What will you call your first saved version of this method, and what is one thing it still can't do?</div>
+    </div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="in7" placeholder="Example: v1 — can't decide what to reorder, that stays with the instructor" maxlength="160">
+    <button type="button" class="send" data-step="7">Send
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <p class="chat-hint">Every time you change the method, bump the version number and keep the old one as proof.</p>
+</section>
+
+<!-- 8: recap -->
+<section class="page done-page" id="p8">
+  <div class="done-badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div>
+  <h2 class="sec-h" style="justify-content:center"><span class="sec-ic ic-list" aria-hidden="true"></span>Your method, from the chat</h2>
+  <p class="hint" style="color:var(--soft)">Here is everything your coach collected. Copy it into your own method record.</p>
+
+  <ol class="recap" id="recapList"></ol>
+
+  <div class="card evidence" style="margin-top:1.5rem">
+    <h3>Evidence checklist</h3>
+    <ul class="ev" id="evList"></ul>
+    <p class="tally" id="evTally" aria-live="polite"></p>
+  </div>
+
+  <div class="done-actions">
+    <button type="button" class="btn ghost" id="printBtn">Print / Save PDF
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+    </button>
+    <button type="button" class="btn ghost" id="clearBtn">Clear my answers</button>
+    <button type="button" class="btn ghost" id="restartBtn">Back to the start screen</button>
+  </div>
+
+  <footer>
+    <div class="fhead"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Document details</div>
+    <dl>
+      <dt>Segment</dt><dd class="mono">AAI-E-MC4-S01-PRAC01</dd>
+      <dt>Module</dt><dd>AAI-E-MC4 · Section 4.1 Build the Method</dd>
+      <dt>Type</dt><dd>Guided Practice · Interactive Chat · 0.25 hours</dd>
+      <dt>Mapped criteria</dt><dd class="mono">PC 1.1 to 1.4, PC 2.1 to 2.5</dd>
+    </dl>
+    <p>All names, tools and data in the examples are fictional. Swift AI Academy · Draft for review</p>
+  </footer>
+</section>
+
+</main>
+
+<footer class="deck-foot" id="deckFoot" hidden>
+  <button type="button" class="navbtn back" id="backBtn">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    Back
+  </button>
+  <div class="deck-progress">
+    <div class="bar"><div class="fill" id="deckFill"></div></div>
+    <span id="deckCount">1 / 9</span>
+  </div>
+  <button type="button" class="navbtn next" id="nextBtn">
+    Next
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </button>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
